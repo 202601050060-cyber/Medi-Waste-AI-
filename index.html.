@@ -1,1 +1,32 @@
+Act as a senior front-end developer and futuristic UI/UX designer. Build a complete website in ONE file, index.html (HTML, CSS and JavaScript inline), that runs on GitHub Pages with no backend or build step.
 
+PROJECT
+"MediWaste AI: Smart and Safe Biomedical Waste Management", a student AI project at the planning/prototype stage. One AI agent identifies medical waste from a photo and suggests the correct colour-coded bin (BMW Rules, 2016):
+- Yellow: soiled gauze, expired drugs, chemical waste
+- Red: contaminated plastic such as IV tubes and gloves
+- White: sharps (needles, scalpels, blades)
+- Blue: glass vials, ampoules, metal implants
+
+DESIGN
+Dark navy background, neon cyan and green accents, glassmorphism cards, glowing borders, smooth GSAP scroll animations. A Three.js hero scene with a rotating smart bin unit (four bins, camera, scanning beam) built from basic shapes. Add a commented placeholder for a Spline or Sketchfab embed. Mobile responsive; respect reduced-motion settings.
+
+SECTIONS
+1. Hero with title and "Launch Scanner" button
+2. Problem and objectives
+3. Live scanner: webcam or image upload, scan animation, predicted class, confidence bar, and the matching bin lighting up
+4. Hardware HUD: camera, weight sensor, screen, LED, buzzer, with simulated telemetry (latency, confidence, weight, bin fill levels)
+5. Animated architecture flow: Camera + weight sensor → Image preparation → CNN → BMW rule check → Screen, LED & buzzer → On-device log → Reviewed model updates
+6. PEAS framework cards
+7. AI risks and safeguards, SDG 3 and 12, team, references
+
+AI AGENT AND VOICE
+- Load an image model with TensorFlow.js from ./model/ (Teachable Machine export).
+- If no model is found, run in a clearly labelled DEMO MODE where the user picks a sample item. Never guess a class for a real photo.
+- Below 80% confidence, show "Unsure: ask trained staff" and light no bin.
+- Every result needs staff confirmation.
+- Voice commands "scan", "reset", "open scanner" using the Web Speech API, with buttons as fallback. Speak the result aloud.
+
+HONESTY
+Label telemetry "SIMULATED". Present ≥95% recall for sharps and infectious waste, and response under 2 seconds, as targets, not achieved results. No API keys. Process images in the browser only.
+
+Use only CDN libraries with pinned versions. Give the full working code with no omitted parts, and comments showing where to edit team names and links.
