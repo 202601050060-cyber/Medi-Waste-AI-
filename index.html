@@ -1,32 +1,187 @@
-Act as a senior front-end developer and futuristic UI/UX designer. Build a complete website in ONE file, index.html (HTML, CSS and JavaScript inline), that runs on GitHub Pages with no backend or build step.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MediWaste AI: Smart and Safe Biomedical Waste Management</title>
+<meta name="claude:search" content="MediWaste AI, a student prototype website for biomedical waste sorting. It has a 3D smart bin, a demo scanner that suggests a colour-coded bin, and simulated hardware readings.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--dk:#0e2a22;--pa:#f5f4ef;--or:#d9825b;--sg:#7fa98b;--ink:#17251f;--mu:#66736c;--ln:#d9d8d0}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--pa);color:var(--ink);font:16px/1.6 'DM Sans',sans-serif}
+h1,h2,h3{font-family:'Source Serif 4',Georgia,serif;font-weight:600;line-height:1.1}
+h1{font-size:clamp(2.8rem,6vw,4.8rem);margin:14px 0}h1 span{color:var(--or)}h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:24px}
+section{padding:64px max(20px,calc((100% - 1100px)/2))}
+#hero,.dark{background:radial-gradient(circle at 75% 40%,#1c4a3a,var(--dk) 60%);color:#eef3ee}
+#hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:center;min-height:92vh}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.glass{background:#fff;border:1px solid var(--ln);border-radius:6px;padding:22px}
+.glass.dark{border:0;background:radial-gradient(circle,#1c4a3a,var(--dk))}
+#three,#three2{height:460px;touch-action:pan-y;cursor:grab}#three2{height:340px}
+button,.file{font:700 .95rem 'DM Sans',sans-serif;background:var(--or);color:#1d120c;border:1px solid var(--or);border-radius:4px;padding:11px 18px;cursor:pointer;display:inline-block}
+button+button,.file{background:transparent;color:inherit}
+button:hover,.file:hover{filter:brightness(1.1)}button:focus-visible,.file:focus-within,select:focus-visible{outline:3px solid var(--sg)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+select{width:100%;padding:12px;margin-top:8px;background:#fff;color:var(--ink);border:1px solid var(--ln);border-radius:4px;font:inherit}
+.view{position:relative;aspect-ratio:16/9;background:#eeede7;border:1px dashed #b9bbb0;border-radius:4px;overflow:hidden;display:grid;place-items:center;color:var(--mu);margin-top:14px}
+.view video,.view img{position:absolute;width:100%;height:100%;object-fit:cover}
+.beam{position:absolute;left:0;right:0;height:3px;background:var(--or);display:none}.scanning .beam{display:block;animation:sc 1s linear infinite alternate}
+@keyframes sc{from{top:0}to{top:98%}}
+.meter{height:6px;background:#8884;margin:8px 0}.meter i{display:block;height:100%;width:0;background:var(--or);transition:width .6s}
+.bins{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.bin{border-bottom:5px solid var(--c);padding:8px 2px;text-align:center;font-weight:700}.bin.on{background:var(--c);color:#111}
+.tag{color:#a85530;font-weight:700}.dark .tag,#hero .tag{color:var(--or)}.fine{color:var(--mu);font-size:.9rem}
+.flow{display:flex;flex-wrap:wrap;gap:10px;list-style:none}.flow li{border:1px solid var(--ln);background:#fff;padding:10px 14px}.flow li.live{background:var(--dk);color:#fff}
+.ring{width:76px;height:76px;border-radius:50%;margin-top:8px;background:conic-gradient(var(--sg) calc(var(--v)*1%),#e6e5de 0);-webkit-mask:radial-gradient(circle,#0000 55%,#000 57%);mask:radial-gradient(circle,#0000 55%,#000 57%)}
+#graph{width:100%;height:120px;display:block}a{color:#a85530}ul{padding-left:18px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scanning .beam{animation:none;top:50%}*{transition:none!important}}
+#hero{position:relative;overflow:hidden}#hero>div:not(.orbs){position:relative}
+.orbs i{position:absolute;font-style:normal;font-size:3rem;color:#7fa98b40;animation:bob 7s ease-in-out infinite alternate}
+.orbs i:nth-child(1){left:4%;top:12%}.orbs i:nth-child(2){left:44%;top:8%;font-size:5rem;animation-delay:-2s}.orbs i:nth-child(3){right:6%;top:18%;color:#d9825b66;animation-delay:-4s}.orbs i:nth-child(4){left:8%;bottom:8%;animation-delay:-1s}.orbs i:nth-child(5){right:40%;bottom:10%;font-size:2rem;animation-delay:-5s}
+@keyframes bob{to{transform:translateY(-30px) rotate(20deg)}}
+#three{background:radial-gradient(circle,#7fa98b55,#0000 65%)}
+.wave{line-height:0}.wave svg{width:100%;height:70px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;padding-top:20px;padding-bottom:20px;text-align:center}
+.stats b{font:600 4rem 'Source Serif 4',serif;color:var(--or)}
+.glass{box-shadow:0 10px 30px #0e2a2214;transition:transform .25s,box-shadow .25s}.glass:hover{transform:translateY(-5px);box-shadow:0 18px 40px #0e2a2230}
+h2::after{content:"";display:block;width:70px;height:5px;background:linear-gradient(90deg,var(--or),var(--sg));margin-top:10px}
+.glass>svg{display:block;margin-bottom:12px}
+@media(prefers-reduced-motion:reduce){.orbs i{animation:none}.glass:hover{transform:none}}
+</style>
+</head>
+<body>
 
-PROJECT
-"MediWaste AI: Smart and Safe Biomedical Waste Management", a student AI project at the planning/prototype stage. One AI agent identifies medical waste from a photo and suggests the correct colour-coded bin (BMW Rules, 2016):
-- Yellow: soiled gauze, expired drugs, chemical waste
-- Red: contaminated plastic such as IV tubes and gloves
-- White: sharps (needles, scalpels, blades)
-- Blue: glass vials, ampoules, metal implants
+<section id="hero">
+  <div class="orbs" aria-hidden="true"><i>✚</i><i>♻</i><i>✚</i><i>♻</i><i>✚</i></div>
+  <div>
+    <p><b>MediWaste AI</b>: AI for better healthcare</p>
+    <h1>Small decisions.<br>Safer <span>tomorrows.</span></h1>
+    <p>Meet MediWaste AI. An image-guided biomedical waste sorting concept that puts every item on the right path. Designed around BMW Rules, 2016. Human confirmation, always.</p>
+    <p class="tag">Student project at planning and prototype stage</p>
+    <div class="row"><button data-go="scanner">Try the sorting demo</button><button data-go="tech">Inside the technology</button></div>
+  </div>
+  <div id="three" aria-label="3D smart bin with four colour bins, camera and scanning beam. Drag to rotate."></div>
+  <!-- OPTIONAL: paste a Spline or Sketchfab <iframe> here, for example:
+  <iframe src="YOUR_EMBED_LINK" width="100%" height="420" frameborder="0" title="3D model"></iframe> -->
+</section>
 
-DESIGN
-Dark navy background, neon cyan and green accents, glassmorphism cards, glowing borders, smooth GSAP scroll animations. A Three.js hero scene with a rotating smart bin unit (four bins, camera, scanning beam) built from basic shapes. Add a commented placeholder for a Spline or Sketchfab embed. Mobile responsive; respect reduced-motion settings.
+<div class="wave"><svg viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1200v20C900 100 350-20 0 60z" fill="#0e2a22"/></svg></div>
+<section class="stats"><div><b data-n="95" data-p="≥" data-s="%">≥95%</b><p>Target recall for sharps and infectious waste</p></div><div><b data-n="2" data-p="&lt;" data-s=" s">&lt;2 s</b><p>Target time for a recommendation</p></div><div><b data-n="4" data-p="" data-s="">4</b><p>Colour-coded bin categories</p></div></section>
+<section>
+  <h2>Problem and objectives</h2>
+  <div class="grid">
+    <div class="glass"><h3>Problem</h3><p>Time pressure, human error and lack of training can put medical waste in the wrong bin, exposing people to harm and creating environmental risk.</p></div>
+    <div class="glass"><h3>Objectives (targets, not results)</h3><ul><li>Identify waste from a single photo</li><li>Match items to BMW Rules, 2016</li><li>Target at least 95% recall for sharps and infectious waste</li><li>Target a bin suggestion in under 2 seconds</li></ul></div>
+  </div>
+</section>
 
-SECTIONS
-1. Hero with title and "Launch Scanner" button
-2. Problem and objectives
-3. Live scanner: webcam or image upload, scan animation, predicted class, confidence bar, and the matching bin lighting up
-4. Hardware HUD: camera, weight sensor, screen, LED, buzzer, with simulated telemetry (latency, confidence, weight, bin fill levels)
-5. Animated architecture flow: Camera + weight sensor → Image preparation → CNN → BMW rule check → Screen, LED & buzzer → On-device log → Reviewed model updates
-6. PEAS framework cards
-7. AI risks and safeguards, SDG 3 and 12, team, references
+<section><h2>Different waste. Different paths.</h2><div class="grid"><div class="glass" style="border-top:8px solid #ffd23f"><svg viewBox="0 0 48 48" width="64" height="64" fill="none" stroke="#c99700" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="14" width="30" height="22" rx="4"/><path d="M15 14v22M33 14v22M20 25h8M24 21v8"/></svg><h3>Yellow: infectious and soiled</h3><p>Soiled gauze, expired drugs, chemical waste</p><p class="fine">Use the approved treatment route for the specific waste type.</p></div><div class="glass" style="border-top:8px solid #ff5468"><svg viewBox="0 0 48 48" width="64" height="64" fill="none" stroke="#d63a4d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5h12v7l5 6v23a3 3 0 0 1-3 3H16a3 3 0 0 1-3-3V18l5-6zM13 28h22"/></svg><h3>Red: contaminated plastics</h3><p>IV tubes, contaminated gloves</p><p class="fine">Disinfection and recycling through an authorised facility.</p></div><div class="glass" style="border-top:8px solid #f4f7ff"><svg viewBox="0 0 48 48" width="64" height="64" fill="none" stroke="#66736c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 41l9-9M13 29l6 6M16 32l20-20 6 6-20 20M31 11l8-6"/></svg><h3>White: sharps</h3><p>Needles, scalpels, blades</p><p class="fine">Use a puncture-proof, leak-proof, tamper-proof container.</p></div><div class="glass" style="border-top:8px solid #3d8bff"><svg viewBox="0 0 48 48" width="64" height="64" fill="none" stroke="#2f6fd0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 5h14M19 5v10l-5 7v19a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V22l-5-7V5M14 31h20"/></svg><h3>Blue: glass and metal implants</h3><p>Glass vials, ampoules, metal implants</p><p class="fine">Disinfection and authorised recycling as applicable.</p></div></div></section>
 
-AI AGENT AND VOICE
-- Load an image model with TensorFlow.js from ./model/ (Teachable Machine export).
-- If no model is found, run in a clearly labelled DEMO MODE where the user picks a sample item. Never guess a class for a real photo.
-- Below 80% confidence, show "Unsure: ask trained staff" and light no bin.
-- Every result needs staff confirmation.
-- Voice commands "scan", "reset", "open scanner" using the Web Speech API, with buttons as fallback. Speak the result aloud.
+<section id="scanner">
+  <h2>Recognition lab</h2>
+  <p class="tag" id="mode">Loading model…</p>
+  <div class="grid">
+    <div class="glass">
+      <div id="samples"><h3>Choose a demo waste item</h3><select id="item" aria-label="Demo waste item"></select><div class="row"><button id="demo">Scan demo sample</button></div></div>
+      <div class="view" id="view"><span>Start the camera or upload a photo</span><video id="video" autoplay playsinline muted hidden></video><img id="photo" alt="Uploaded waste item" hidden><div class="beam"></div></div>
+      <div class="row"><button id="cam">Start camera</button><label class="file">Upload photo<input id="upload" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px"></label><button id="scan">Scan</button><button id="reset">Reset</button><button id="mic">🎤 Voice command</button></div>
+      <p id="heard">Say “scan needle”, “confirm”, “reset” or “open scanner”. Some browsers send voice audio to their own speech service.</p>
+    </div>
+    <div class="glass dark">
+      <div id="three2" aria-label="3D sorting machine"></div>
+      </div>
+      <h3 id="result" aria-live="polite" style="margin-top:16px">Waiting for an item</h3>
+      <div class="meter"><i id="bar"></i></div><p id="conf">Confidence: none</p>
+      <div class="row"><button id="ok" hidden>Staff: confirm bin</button></div>
+      <div class="bins" id="bins"></div>
+      <p id="log">Confirmed this session: 0</p><ul id="history"></ul>
+    </div>
+  </div>
+</section>
 
-HONESTY
-Label telemetry "SIMULATED". Present ≥95% recall for sharps and infectious waste, and response under 2 seconds, as targets, not achieved results. No API keys. Process images in the browser only.
+<section id="tech">
+  <h2>A closer look under the lid</h2>
+  <div class="glass"><p>Proposed Arduino Uno setup. No Arduino is connected to this website.</p><div class="row"><button data-info="ESP32-CAM or computer camera feeds the classifier host. Not wired directly to the Arduino Uno.">RGB camera</button><button data-info="Weight sensor on pins D2 / D4.">Load cell + HX711</button><button data-info="Shows the suggested bin. Pins A4 / A5.">I2C LCD screen</button><button data-info="One per bin on D3, D5, D6 and D9, with resistors.">Bin indicator LEDs</button><button data-info="Alert on pin D10.">Buzzer</button></div><p id="info" aria-live="polite">Select a component.</p></div>
+</section>
 
-Use only CDN libraries with pinned versions. Give the full working code with no omitted parts, and comments showing where to edit team names and links.
+<section>
+  <h2>Hardware HUD</h2>
+  <p class="tag">SIMULATED telemetry. No real hardware is connected.</p>
+  <div class="grid" id="hud"></div>
+  <div class="glass" style="margin-top:18px"><h3>Latency graph <small class="tag">SIMULATED</small></h3><canvas id="graph" width="1000" height="150"></canvas></div>
+</section>
+
+<section>
+  <h2>System architecture</h2>
+  <ol class="flow" id="flow"><li>Camera + weight sensor</li><li>Image preparation</li><li>CNN</li><li>BMW rule check</li><li>Screen, LED &amp; buzzer</li><li>On-device log</li><li>Reviewed model updates</li></ol>
+</section>
+
+<section>
+  <h2>PEAS framework</h2>
+  <div class="grid">
+    <div class="glass"><svg viewBox="0 0 48 48" width="64" height="64" fill="none" stroke="#5e8670" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="9"/><path d="M24 24L40 8"/></svg><h3>Performance</h3><p>Correct bin, high recall on hazardous waste, fast response, fewer sorting errors.</p></div>
+    <div class="glass"><svg viewBox="0 0 48 48" width="64" height="64" fill="none" stroke="#5e8670" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 43V12l16-7 16 7v31zM24 17v12M18 23h12M19 43v-8h10v8"/></svg><h3>Environment</h3><p>Hospital wards, clinics, staff, varied waste items and lighting.</p></div>
+    <div class="glass"><svg viewBox="0 0 48 48" width="64" height="64" fill="none" stroke="#5e8670" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="36" height="25" rx="3"/><path d="M18 42h12M24 33v9M15 21l6 6 12-12"/></svg><h3>Actuators</h3><p>Screen, LEDs, buzzer, speaker.</p></div>
+    <div class="glass"><svg viewBox="0 0 48 48" width="64" height="64" fill="none" stroke="#5e8670" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="14" width="38" height="27" rx="4"/><path d="M16 14l4-7h8l4 7"/><circle cx="24" cy="27" r="8"/></svg><h3>Sensors</h3><p>Camera, weight sensor, microphone.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Built with care. By future engineers.</h2>
+  <div class="grid">
+    <div class="glass"><ul><li>Low confidence: alert staff and confirm before binning</li><li>Bias: test across wards and lighting</li><li>Privacy: process on device, store no faces</li><li>Explainability: show Grad-CAM and confidence (planned)</li><li>Human check: staff confirms every suggestion</li></ul></div>
+    <div class="glass"><h3>SDG 3</h3><p>Good health and well-being</p><h3>SDG 12</h3><p>Responsible consumption and production</p></div>
+    <!-- EDIT: team names and links -->
+    <div class="glass"><h3>Team</h3><p>Nishit Kadam<br>Pranav Kolhe<br>Vedant Kulye<br>Om Jadhav</p><p><a href="https://github.com/202601050060-cyber/Medi-Waste-AI-">Project on GitHub</a></p></div>
+    <div class="glass"><h3>References</h3><p>MoEFCC BMW Rules 2016, CPCB guidelines, WHO health-care waste, Russell &amp; Norvig, MobileNetV3, ResNet, Grad-CAM, TrashNet, TACO</p></div>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const BINS={Yellow:'#ffd23f',Red:'#ff5468',White:'#f4f7ff',Blue:'#3d8bff'};
+const SAMPLES=[['Soiled gauze','Yellow',0.95],['Blood-soaked cotton','Yellow',0.95],['Soiled bandage','Yellow',0.95],['Soiled dressing','Yellow',0.95],['Blood bag','Yellow',0.95],['Human tissue / anatomical waste','Yellow',0.95],['Animal anatomical waste','Yellow',0.95],['Expired non-cytotoxic medicine','Yellow',0.95],['Discarded non-cytotoxic medicine','Yellow',0.95],['Contaminated linen','Yellow',0.95],['Contaminated bedding','Yellow',0.95],['Microbiology culture / laboratory stock','Yellow',0.95],['IV tube','Red',0.95],['Contaminated plastic gloves','Red',0.95],['IV catheter (without needle)','Red',0.95],['Urinary catheter','Red',0.95],['Urine collection bag','Red',0.95],['Syringe (without needle)','Red',0.95],['Plastic IV bottle','Red',0.95],['Contaminated plastic tubing','Red',0.95],['Oxygen tubing','Red',0.95],['Suction tubing','Red',0.95],['Needle','White',0.95],['Scalpel','White',0.95],['Surgical blade','White',0.95],['Lancet','White',0.95],['Suture needle','White',0.95],['Syringe with fixed needle','White',0.95],['Contaminated metal sharp','White',0.95],['Glass vial','Blue',0.95],['Broken contaminated glass (non-cytotoxic)','Blue',0.95],['Glass ampoule (non-cytotoxic)','Blue',0.95],['Empty glass medicine bottle (non-cytotoxic)','Blue',0.95],['Discarded metal implant','Blue',0.95],['Unclear / mixed item',null,0.5],['Cytotoxic drug / contaminated container',null,0.5],['Liquid chemical / disinfectant waste',null,0.5],['Laboratory liquid waste',null,0.5],['Mercury-containing thermometer',null,0.5],['Radioactive medical waste',null,0.5],['Battery / electronic equipment',null,0.5],['Clean paper / cardboard packaging',null,0.5],['Uncontaminated food waste',null,0.5],['Mask / PPE with uncertain material or contamination',null,0.5]];
+let model,labels,pending=null,count=0,run=0;
+const fill={Yellow:35,Red:52,White:18,Blue:27};
+
+for(const [n,c] of Object.entries(BINS)){const d=document.createElement('div');d.className='bin';d.id='b'+n;d.style.setProperty('--c',c);d.textContent=n;$('bins').append(d)}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>$(b.dataset.go).scrollIntoView());
+
+/* 3D sorting machine */
+let light=()=>{};
+try{
+  const scene=new THREE.Scene(),unit=new THREE.Group();scene.add(unit);
+  scene.add(new THREE.AmbientLight(0xffffff,.65));const sun=new THREE.DirectionalLight(0xffffff,.7);sun.position.set(3,5,6);scene.add(sun);
+  const box=(w,h,d,color,x,y,z,p=unit)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color,roughness:.6}));m.position.set(x,y,z);p.add(m);return m};
+  const label=(w,h,lines,bg,fg,x,y,z,p=unit)=>{const c=document.createElement('canvas');c.width=256;c.height=Math.round(256*h/w);const g=c.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,c.width,c.height);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';
+    lines.forEach((t,i)=>{g.font='bold '+(t.length<3?70:t.length<8?44:24)+'px sans-serif';g.fillText(t,128,c.height*(i+1)/(lines.length+1))});
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)}));m.position.set(x,y,z);p.add(m)};
+  box(4,4.6,1.3,0x7fa98b,0,2.3,0);box(4.2,.2,1.5,0x5e8670,0,4.7,0);box(4.2,.2,1.5,0x3f5f4e,0,-.05,0);
+  label(2.4,.9,['MEDIWASTE AI','Place item to scan'],'#0e2a22','#9ff0c0',0,3.85,.66);
+  box(.5,.5,.1,0x10201a,-1.55,3.85,.68);box(2.8,.28,.1,0x10201a,0,3,.68);
+  label(2.8,.35,['SCAN & CONFIRM'],'#5e8670','#ffffff',0,2.55,.66);
+  const bins={};
+  Object.entries(BINS).forEach(([n,c],i)=>{const g=new THREE.Group();g.position.set(-1.38+i*.92,.25,.65);unit.add(g);
+    const d=box(.84,1.9,.3,c,0,.95,.1,g);label(.7,1,['✚',n.toUpperCase()],c,'#14201a',0,.95,.26,g);bins[n]={g,d,open:0}});
+  /* camera head and hardware details */
+  const mat=(color,o={})=>new THREE.MeshStandardMaterial({color,metalness:.6,roughness:.3,...o});
+  const add=(geo,m,x,y,z,p=unit,rx=0)=>{const q=new THREE.Mesh(geo,m);q.position.set(x,y,z);q.rotation.x=rx;p.add(q);return q};
+  const cyl=(r,h,m,x,y,z,p,rx)=>add(new THREE.CylinderGeometry(r,r,h,40),m,x,y,z,p,rx);
+  const metal=mat(0xc9d2cf),black=mat(0x0b1210),glass=mat(0x2a6cff,{metalness:.9,roughness:.05,emissive:0x0a2a66}),glow=mat(0x66ffc2,{emissive:0x33ffaa});
+  cyl(.3,.12,black,0,4.86,0);cyl(.09,.8,metal,0,5.25,0);add(new THREE.SphereGeometry(.14,20,20),black,0,5.65,0);
+  cyl(.07,.6,metal,0,5.65,.3,unit,Math.PI/2);
+  const head=new THREE.Group();head.position.set(0,5.65,.75);head.rotation.x=.3;unit.add(head);
+  box(1.3,.75,.55,0x17241f,0,0,0,head);box(1.36,.08,.62,0x7fa98b,0,.42,0,head);
+  cyl(.3,.22,metal,0,0,.37,head,Math.PI/2);cyl(.23,.3,black,0,0,.44,head,Math.PI/2);
+  add(new THREE.TorusGeometry(.23,.035,12,40),metal,0,0,.6,head);
+  add(new THREE.SphereGeometry(.17,28,16,0,Math.PI*2,0,Math.PI/2),glass,0,0,.57,head,Math.PI/2).scale.y=.45;
+  add(new THREE.SphereGeometry(.035,10,10),mat(0xffffff,{emissive:0xffffff}),-.06,.07,.68,head);
+  const led=add(new THREE.SphereGeometry(.055,12,12),mat(0xff4455,{emissive:0xff2233}),.5,.22,.29,head);
+  [-.48,.48].forEach(x=>add(new THREE.SphereGeometry(.07,12,12),glow,x,-.18,.29,head)
+                     
